@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glen | UI/UX Designer & Web Developer</title>
+
+  <!-- Google Font -->
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Bowlby+One&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================
+       DESIGN SYSTEM
+    ===================== */
+    :root {
+      --bg: #0e0f14;
+      --surface: #161821;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --primary: #FF8660; /* Gradient Start */
+      --accent: #9A33FF;  /* Gradient End */
+      --border: rgba(255,255,255,0.08);
+    }
+
+    [data-theme="light"] {
+      --bg: #f9fafb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #FF8660; /* Gradient Start */
+      --accent: #9A33FF;  /* Gradient End */
+      --border: rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* =====================
+       GLOBAL
+    ===================== */
+    .container {
+      width: min(1200px, 92%);
+      margin: auto;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 3rem;
+    }
+
+    /* =====================
+       NAVBAR
+    ===================== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.35), transparent);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.7rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      margin-left: 4px;
+      background: var(--text);
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+   /* =====================
+    GOOGLE FONT
+    ===================== */
+    @import url('https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap');
+
+    /* =====================
+      HERO SECTION
+    ===================== */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      background: #1E1E1E;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* CONTAINER */
+    .hero-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      height: 100%;
+    }
+
+    /* =====================
+      HERO SECTION
+    ===================== */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      background: #1E1E1E;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* HERO CONTAINER */
+    .hero-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+
+    /* Group text and image together */
+.hero-group {
+  margin-top: 50px;
+  position: relative;
+  display: inline-block; /* ensures they scale together */
+}
+
+
+    /* =====================
+      RESPONSIVE
+    ===================== */
+    @media (max-width: 768px) {
+      .hero-main-image {
+        width: min(520px, 95vw);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-main-image {
+        width: min(420px, 96vw);
+      }
+    }
+
+/* =====================
+   Vertical Text Styling
+===================== */
+.vertical-text {
+  position: absolute;
+  top: 55%;
+  transform: translateY(-50%);
+  font-family: 'Bowlby One', sans-serif;
+  font-size: 87px;          /* default for large screens */
+  color: rgba(255, 255, 255, 0.05);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* LEFT and RIGHT positions */
+.vertical-text.left {
+  left: -83px;
+  writing-mode: vertical-rl;
+}
+
+.vertical-text.right {
+  right: -87px;
+  writing-mode: vertical-rl;
+}
+
+/* Shadow overlay */
+.vertical-text::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px; /* default shadow width */
+  z-index: 1; /* in front of text */
+}
+
+/* LEFT shadow overlay */
+.vertical-text.left::before {
+  left: -60px;
+  background: linear-gradient(
+    to right,
+    rgba(30,30,30,0.85),
+    rgba(30,30,30,0)
+  );
+}
+
+/* RIGHT shadow overlay */
+.vertical-text.right::before {
+  right: -60px;
+  background: linear-gradient(
+    to left,
+    rgba(30,30,30,0.85),
+    rgba(30,30,30,0)
+  );
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 1024px) {
+  .vertical-text {
+    font-size: 65px;
+  }
+  .vertical-text.left { left: -60px; }
+  .vertical-text.right { right: -60px; }
+  .vertical-text::before { width: 45px; }
+  .vertical-text.left::before { left: -45px; }
+  .vertical-text.right::before { right: -45px; }
+}
+
+@media (max-width: 768px) {
+  .vertical-text {
+    font-size: 50px;
+  }
+  .vertical-text.left { left: -45px; }
+  .vertical-text.right { right: -45px; }
+  .vertical-text::before { width: 35px; }
+  .vertical-text.left::before { left: -35px; }
+  .vertical-text.right::before { right: -35px; }
+}
+
+@media (max-width: 480px) {
+  .vertical-text {
+    font-size: 38px;
+  }
+  .vertical-text.left { left: -30px; }
+  .vertical-text.right { right: -30px; }
+  .vertical-text::before { width: 25px; }
+  .vertical-text.left::before { left: -25px; }
+  .vertical-text.right::before { right: -25px; }
+}
+
+/* RIGHT shadow overlay */
+.vertical-text.right::before {
+  right: -60px; /* same as width */
+  background: linear-gradient(
+    to left,
+    rgba(30,30,30,0.85),
+    rgba(30,30,30,0)
+  );
+}
+
+
+/* Hero text behind image */
+/* Hero text behind image */
+.hero-title-behind {
+  position: absolute;
+  top: 3%;          /* adjust as needed */
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Bowlby One', sans-serif;
+  font-size: 72px;
+  color: #E9E3DC;
+  line-height: 0.90;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 0;       /* behind image */
+  pointer-events: none;
+}
+
+/* Hero image above text */
+.hero-main-image {
+  width: min(800px, 125vw);
+  height: auto;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;       /* above text */
+  margin: 0;        /* remove top margin that separated them */
+}
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-title-behind {
+    font-size: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title-behind {
+    font-size: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title-behind {
+    font-size: 32px;
+  }
+}
+
+    /* =====================
+       ABOUT
+    ===================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem;
+    }
+
+    .about-card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill {
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.35);
+    }
+
+    /* =====================
+       PROJECTS - UPDATED
+    ===================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.8rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .project-card.expanded {
+      grid-column: 1 / -1;
+      cursor: default;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 180px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 1.2rem;
+      border: 1px solid var(--border);
+    }
+
+    .project-card h4 {
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tech span {
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .project-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+
+    .project-card.expanded .project-details {
+      max-height: 500px;
+    }
+
+    .detail-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-item h5 {
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .detail-item ul {
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .detail-item li {
+      margin-bottom: 0.3rem;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .project-links a {
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+    }
+
+    .expand-btn {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .expand-btn:hover {
+      transform: rotate(180deg);
+    }
+
+    .project-card.expanded .expand-btn {
+      transform: rotate(180deg);
+    }
+
+    /* =====================
+       FOOTER
+    ===================== */
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* =====================
+       ANIMATIONS
+    ===================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================
+       RESPONSIVE
+    ===================== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      
+      .project-card.expanded {
+        grid-column: auto;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .project-links {
+        flex-direction: column;
+      }
+      
+      .project-links a {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Glen.dev</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line"></i></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <!-- HERO -->
+<section class="hero">
+  <div class="hero-wrapper fade-up">
+    <!-- LEFT VERTICAL -->
+    <div class="vertical-text left">designer</div>
+    <!-- RIGHT VERTICAL -->
+    <div class="vertical-text right">developer</div>
+
+    <!-- HERO IMAGE + TEXT GROUP -->
+    <div class="hero-group" style="position: relative; display: inline-block;">
+      <!-- HERO TEXT BEHIND IMAGE -->
+      <div class="hero-title-behind">
+        UI/UX<br>Designer
+      </div>
+
+      <!-- HERO IMAGE -->
+      <img 
+        src="src/images/hero5.png" 
+        alt="Glen Portrait" 
+        class="hero-main-image"
+      />
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-desc">
+        I combine design thinking with technical development to create
+        user-centered digital solutions. My focus is clean interfaces,
+        accessibility, and meaningful user experiences.
+      </p>
+
+      <div class="about-grid">
+        
+        <div class="about-card">
+          <h3>Profile</h3>
+          <p>
+            I am passionate about crafting modern, functional, and visually
+            appealing digital products. I continuously explore new technologies
+            and design trends to improve my skills.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>Skills</h3>
+          <div class="skills">
+            <span class="skill">UI/UX Design</span>
+            <span class="skill">Figma</span>
+            <span class="skill">Wireframing</span>
+            <span class="skill">Prototyping</span>
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">PHP</span>
+            <span class="skill">Bootstrap</span>
+            <span class="skill">Responsive Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Selected Projects</h2>
+      <p class="section-desc">
+        A showcase of academic and personal projects highlighting my skills in
+        UI/UX design and web development. Click on any project to expand for more details.
+      </p>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card" data-project="1">
+          <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="ReadBee System" class="project-image">
+          <h4>ReadBee System</h4>
+          <p>
+            A web and mobile-based reading assessment system with analytics
+            dashboards, designed for educators and administrators.
+          </p>
+          <div class="project-tech">
+            <span>Figma</span>
+            <span>React</span>
+            <span>Node.js</span>
+            <span>MongoDB</span>
+          </div>
+          
+          <div class="project-details">
+            <div class="detail-item">
+              <h5>Project Overview</h5>
+              <p>A comprehensive reading assessment platform that helps educators track student progress with detailed analytics and reporting tools.</p>
+            </div>
+            <div class="detail-item">
+              <h5>Key Features</h5>
+              <ul>
+                <li>Real-time reading assessment dashboard</li>
+                <li>Student performance analytics</li>
+                <li>Progress tracking over time</li>
+                <li>Mobile-responsive design</li>
+                <li>Data visualization charts</li>
+              </ul>
+            </div>
+            <div class="detail-item">
+              <h5>My Role</h5>
+              <p>Led the UI/UX design process, created wireframes and prototypes, and developed the front-end dashboard components.</p>
+            </div>
+            
+            <div class="project-links">
+              <a href="#" class="btn"><i class="ri-github-line"></i> View Code</a>
+              <a href="#" class="btn primary"><i class="ri-external-link-line"></i> Live Demo</a>
+            </div>
+          </div>
+          
+          <div class="expand-btn">
+            <i class="ri-arrow-down-s-line"></i>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card" data-project="2">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Admin Dashboard" class="project-image">
+          <h4>Admin Dashboard</h4>
+          <p>
+            A modern admin dashboard UI with role-based access, statistics cards,
+            and interactive data tables.
+          </p>
+          <div class="project-tech">
+            <span>Vue.js</span>
+            <span>Chart.js</span>
+            <span>Express</span>
+            <span>PostgreSQL</span>
+          </div>
+          
+          <div class="project-details">
+            <div class="detail-item">
+              <h5>Project Overview</h5>
+              <p>A comprehensive admin dashboard for managing users, content, and analytics with role-based permissions and real-time data.</p>
+            </div>
+            <div class="detail-item">
+              <h5>Key Features</h5>
+              <ul>
+                <li>Role-based access control</li>
+                <li>Interactive data visualizations</li>
+                <li>Real-time notifications</li>
+                <li>User management system</li>
+                <li>Dark/light mode toggle</li>
+              </ul>
+            </div>
+            <div class="detail-item">
+              <h5>My Role</h5>
+              <p>Designed the entire dashboard interface and implemented the front-end with Vue.js, including all interactive components.</p>
+            </div>
+            
+            <div class="project-links">
+              <a href="#" class="btn"><i class="ri-github-line"></i> View Code</a>
+              <a href="#" class="btn primary"><i class="ri-external-link-line"></i> Live Demo</a>
+            </div>
+          </div>
+          
+          <div class="expand-btn">
+            <i class="ri-arrow-down-s-line"></i>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card" data-project="3">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Portfolio Website" class="project-image">
+          <h4>Portfolio Website</h4>
+          <p>
+            A personal portfolio designed with dark/light mode, animations, and
+            a clean professional aesthetic.
+          </p>
+          <div class="project-tech">
+            <span>HTML/CSS</span>
+            <span>JavaScript</span>
+            <span>GSAP</span>
+            <span>Netlify</span>
+          </div>
+          
+          <div class="project-details">
+            <div class="detail-item">
+              <h5>Project Overview</h5>
+              <p>A fully responsive portfolio website showcasing my design and development skills with smooth animations and interactive elements.</p>
+            </div>
+            <div class="detail-item">
+              <h5>Key Features</h5>
+              <ul>
+                <li>Dark/light mode toggle</li>
+                <li>Smooth scroll animations</li>
+                <li>Interactive project showcase</li>
+                <li>Responsive design for all devices</li>
+                <li>Contact form with validation</li>
+              </ul>
+            </div>
+            <div class="detail-item">
+              <h5>My Role</h5>
+              <p>Designed and developed the entire website from scratch, including all animations and interactive features.</p>
+            </div>
+            
+            <div class="project-links">
+              <a href="#" class="btn"><i class="ri-github-line"></i> View Code</a>
+              <a href="#" class="btn primary"><i class="ri-external-link-line"></i> Live Demo</a>
+            </div>
+          </div>
+          
+          <div class="expand-btn">
+            <i class="ri-arrow-down-s-line"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let's Work Together</h2>
+      <p class="section-desc">
+        I am currently looking for an OJT / internship opportunity as a UI/UX
+        Designer or Web Developer.
+      </p>
+
+      <div class="about-card">
+        <p><strong>Email:</strong> your.email@example.com</p>
+        <p><strong>Location:</strong> Philippines</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Glen. All Rights Reserved.
+  </footer>
+
+  <script>
+    // HERO ROLE TYPING ANIMATION
+    const roles = ['UI/UX Designer', 'Web Developer'];
+    const roleText = document.getElementById('roleText');
+    let roleIndex = 0;
+    let charIndex = 0;
+    let typing = true;
+
+    function typeEffect() {
+      const current = roles[roleIndex];
+
+      if (typing) {
+        roleText.textContent = current.slice(0, charIndex++);
+        if (charIndex > current.length) {
+          typing = false;
+          setTimeout(typeEffect, 1600);
+          return;
+        }
+      } else {
+        roleText.textContent = current.slice(0, charIndex--);
+        if (charIndex === 0) {
+          typing = true;
+          roleIndex = (roleIndex + 1) % roles.length;
+        }
+      }
+      setTimeout(typeEffect, typing ? 110 : 60);
+    }
+
+    typeEffect();
+
+    // THEME TOGGLE
+    const toggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    toggle.addEventListener('click', () => {
+      const isLight = body.getAttribute('data-theme') === 'light';
+      body.setAttribute('data-theme', isLight ? 'dark' : 'light');
+      toggle.innerHTML = isLight ? '<i class="ri-sun-line"></i>' : '<i class="ri-moon-line"></i>';
+    });
+
+    // PROJECT EXPAND FUNCTIONALITY
+    document.addEventListener('DOMContentLoaded', () => {
+      const projectCards = document.querySelectorAll('.project-card');
+      let currentlyExpanded = null;
+
+      projectCards.forEach(card => {
+        const expandBtn = card.querySelector('.expand-btn');
+        
+        // Click on card to expand (except on buttons)
+        card.addEventListener('click', (e) => {
+          // Don't trigger if clicking on buttons or links inside the card
+          if (e.target.closest('.btn') || e.target.closest('.expand-btn')) {
+            return;
+          }
+          
+          toggleExpand(card);
+        });
+        
+        // Click on expand button
+        expandBtn.addEventListener('click', (e) => {
+          e.stopPropagation(); // Prevent card click event
+          toggleExpand(card);
+        });
+      });
+
+      function toggleExpand(card) {
+        // If there's already an expanded card and it's not this one, collapse it
+        if (currentlyExpanded && currentlyExpanded !== card) {
+          currentlyExpanded.classList.remove('expanded');
+          const otherExpandBtn = currentlyExpanded.querySelector('.expand-btn i');
+          otherExpandBtn.className = 'ri-arrow-down-s-line';
+        }
+        
+        // Toggle current card
+        if (card.classList.contains('expanded')) {
+          card.classList.remove('expanded');
+          const expandIcon = card.querySelector('.expand-btn i');
+          expandIcon.className = 'ri-arrow-down-s-line';
+          currentlyExpanded = null;
+        } else {
+          card.classList.add('expanded');
+          const expandIcon = card.querySelector('.expand-btn i');
+          expandIcon.className = 'ri-arrow-up-s-line';
+          currentlyExpanded = card;
+          
+          // Scroll expanded card into view if needed
+          setTimeout(() => {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 300);
+        }
+      }
+      
+      // Close expanded card when clicking outside
+      document.addEventListener('click', (e) => {
+        if (currentlyExpanded && !currentlyExpanded.contains(e.target)) {
+          currentlyExpanded.classList.remove('expanded');
+          const expandIcon = currentlyExpanded.querySelector('.expand-btn i');
+          expandIcon.className = 'ri-arrow-down-s-line';
+          currentlyExpanded = null;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

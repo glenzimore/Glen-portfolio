@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Details | Glen.dev</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* =====================
+       DESIGN SYSTEM
+    ===================== */
+    :root {
+      --bg: #0e0f14;
+      --surface: #161821;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --primary: #FF8660;
+      --accent: #9A33FF;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    [data-theme="light"] {
+      --bg: #f9fafb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #FF8660;
+      --accent: #9A33FF;
+      --border: rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* =====================
+       GLOBAL
+    ===================== */
+    .container {
+      width: min(1200px, 92%);
+      margin: auto;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+
+    /* =====================
+       NAVBAR
+    ===================== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.35), transparent);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.7rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* =====================
+       PROJECT DETAILS
+    ===================== */
+    .project-hero {
+      margin-top: 70px;
+      padding: 4rem 0;
+      background: linear-gradient(135deg, rgba(255,134,96,0.1), rgba(154,51,255,0.1));
+      border-radius: 0 0 30px 30px;
+    }
+
+    .project-hero-content {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .project-hero-image {
+      flex: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .project-hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .project-hero-text {
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .project-subtitle {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .meta-label {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .tech-item {
+      padding: 0.5rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* =====================
+       PROJECT CONTENT
+    ===================== */
+    .project-content {
+      padding: 4rem 0;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+    }
+
+    .content-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .content-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .content-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    .content-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .feature-list li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-list i {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* =====================
+       BUTTONS
+    ===================== */
+    .btn {
+      padding: 0.9rem 1.4rem;
+      border-radius: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* =====================
+       BACK BUTTON
+    ===================== */
+    .back-button {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+      z-index: 100;
+    }
+
+    .back-button:hover {
+      transform: scale(1.1);
+    }
+
+    /* =====================
+       RESPONSIVE
+    ===================== */
+    @media (max-width: 768px) {
+      .project-hero-content {
+        flex-direction: column;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+      }
+
+      .project-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">Glen.dev</a>
+        <div class="nav-links">
+          <a href="index.html#about">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PROJECT HERO -->
+  <section class="project-hero">
+    <div class="container">
+      <div class="project-hero-content">
+        <div class="project-hero-image">
+          <img src="src/images/readbee.png" alt="ReadBee System" id="projectImage">
+        </div>
+        <div class="project-hero-text">
+          <h1 class="project-title" id="projectTitle">ReadBee System</h1>
+          <p class="project-subtitle" id="projectSubtitle">A Teacher-Assisted Reading Assessment Tool with Voiced-Based Read Rate Monitoring and Comprehension Analysis</p>
+          
+          <div class="project-meta">
+            <div class="meta-item">
+              <span class="meta-label">Role:</span>
+              <span id="projectRole">Lead UI/UX Designer & Frontend Developer</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Timeline:</span>
+              <span id="projectTimeline">3 months</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Status:</span>
+              <span id="projectStatus">Completed</span>
+            </div>
+          </div>
+
+          <div>
+            <h3>Tech Stack</h3>
+            <div class="tech-stack" id="techStack">
+              <!-- Will be populated by JavaScript -->
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT CONTENT -->
+  <section class="project-content">
+    <div class="container">
+      <div class="content-grid">
+        <div class="content-main">
+          <div class="content-section">
+            <h3>Project Overview</h3>
+            <p id="projectOverview">
+              A comprehensive reading assessment platform designed to help educators track student reading progress with detailed analytics and reporting tools. The system includes voiced-based read rate monitoring and comprehension analysis capabilities.
+            </p>
+          </div>
+
+          <div class="content-section">
+            <h3>Key Features</h3>
+            <ul class="feature-list" id="keyFeatures">
+              <!-- Will be populated by JavaScript -->
+            </ul>
+          </div>
+
+          <div class="content-section">
+            <h3>Design Process</h3>
+            <p id="designProcess">
+              The design followed a user-centered approach with multiple iterations based on educator feedback. We conducted user interviews with 15 teachers to understand their workflow and pain points in reading assessment.
+            </p>
+            <div class="gallery-grid">
+              <div class="gallery-item">
+                <img src="src/images/readbee.png" alt="Wireframe">
+              </div>
+              <div class="gallery-item">
+                <img src="src/images/readbee.png" alt="Prototype">
+              </div>
+              <div class="gallery-item">
+                <img src="src/images/readbee.png" alt="Final Design">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-sidebar">
+          <div class="content-section">
+            <h3>Project Details</h3>
+            <div class="project-details-list">
+              <div class="meta-item">
+                <span class="meta-label">Team Size:</span>
+                <span id="teamSize">5 members</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Client:</span>
+                <span id="projectClient">Educational Institution</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Category:</span>
+                <span id="projectCategory">Web & Mobile Application</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-section">
+            <h3>My Responsibilities</h3>
+            <ul class="feature-list" id="responsibilities">
+              <!-- Will be populated by JavaScript -->
+            </ul>
+          </div>
+
+          <div class="content-section">
+            <h3>Challenges & Solutions</h3>
+            <div id="challenges">
+              <p><strong>Challenge:</strong> Accurate voice recognition for reading assessment</p>
+              <p><strong>Solution:</strong> Implemented a hybrid system combining speech recognition with manual review capabilities</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACK BUTTON -->
+  <a href="index.html#projects" class="back-button">
+    <i class="ri-arrow-left-line"></i>
+  </a>
+
+  <script>
+    // Project Data
+    const projects = {
+      readbee: {
+        title: "ReadBee: Reading Assessment System",
+        subtitle: "A Teacher-Assisted Reading Assessment Tool with Voiced-Based Read Rate Monitoring and Comprehension Analysis",
+        image: "src/images/readbee.png",
+        role: "Lead UI/UX Designer & Frontend Developer",
+        timeline: "3 months",
+        status: "Completed",
+        tech: ["Figma", "React", "Node.js", "MongoDB", "Express", "Chart.js"],
+        overview: "A comprehensive reading assessment platform designed to help educators track student reading progress with detailed analytics and reporting tools. The system includes voiced-based read rate monitoring and comprehension analysis capabilities.",
+        features: [
+          "Real-time reading assessment dashboard",
+          "Student performance analytics with detailed reports",
+          "Progress tracking over time with visualizations",
+          "Mobile-responsive design for tablet access",
+          "Voice-based read rate monitoring system",
+          "Comprehension analysis and scoring"
+        ],
+        designProcess: "The design followed a user-centered approach with multiple iterations based on educator feedback. We conducted user interviews with 15 teachers to understand their workflow and pain points in reading assessment.",
+        teamSize: "5 members",
+        client: "Educational Institution",
+        category: "Web & Mobile Application",
+        responsibilities: [
+          "Led UI/UX design and user research",
+          "Developed frontend dashboard components",
+          "Created wireframes and interactive prototypes",
+          "Implemented data visualization charts",
+          "Conducted user testing sessions"
+        ],
+        liveDemo: "#",
+        github: "#"
+      },
+      moneypulse: {
+        title: "MoneyPulse: Online Banking System",
+        subtitle: "A modern online banking system with advanced financial analytics and secure transactions",
+        image: "src/images/moneypulse.png",
+        role: "Full Stack Developer & UI Designer",
+        timeline: "4 months",
+        status: "Completed",
+        tech: ["Vue.js", "Express", "PostgreSQL", "Chart.js", "JWT", "Docker"],
+        overview: "A comprehensive online banking system with real-time transaction processing, financial analytics, and secure authentication. Designed with a focus on user experience and data security.",
+        features: [
+          "Real-time transaction processing",
+          "Advanced financial analytics dashboard",
+          "Secure multi-factor authentication",
+          "Bill payment and transfer system",
+          "Mobile banking application",
+          "Customer support chatbot"
+        ],
+        designProcess: "Following fintech design principles with a focus on security and usability. Multiple security audits and user testing sessions were conducted to ensure reliability.",
+        teamSize: "6 members",
+        client: "Financial Startup",
+        category: "Web Application",
+        responsibilities: [
+          "Designed user interface and experience",
+          "Developed backend API services",
+          "Implemented security features",
+          "Created financial data visualizations",
+          "Optimized database performance"
+        ],
+        liveDemo: "#",
+        github: "#"
+      },
+      pawcheck: {
+        title: "PawCheck: Pet Health Management",
+        subtitle: "Pet Health Management with Analytics, Appointment Scheduling, and QR-Based Pet Information",
+        image: "src/images/pawcheck.png",
+        role: "Full Stack Developer & Project Lead",
+        timeline: "5 months",
+        status: "In Development",
+        tech: ["Laravel", "MySQL", "JavaScript", "QR Code API", "Bootstrap", "Chart.js"],
+        overview: "A comprehensive pet health management system that helps pet owners and veterinarians track health records, schedule appointments, and manage pet information through QR codes.",
+        features: [
+          "QR-based pet information system",
+          "Health record tracking and management",
+          "Appointment scheduling system",
+          "Veterinarian dashboard",
+          "Medication reminders",
+          "Pet health analytics"
+        ],
+        designProcess: "User-centered design focusing on both pet owners and veterinary professionals. Conducted interviews with 20 pet owners and 5 veterinarians to identify key features.",
+        teamSize: "4 members",
+        client: "Personal Project",
+        category: "Web Application",
+        responsibilities: [
+          "Project management and coordination",
+          "Full stack development",
+          "Database design and optimization",
+          "QR code system implementation",
+          "User testing and feedback integration"
+        ],
+        liveDemo: "#",
+        github: "#"
+      }
+    };
+
+    // Get project from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectId = urlParams.get('project') || 'readbee';
+    const project = projects[projectId] || projects.readbee;
+
+    // Populate page with project data
+    document.getElementById('projectTitle').textContent = project.title;
+    document.getElementById('projectSubtitle').textContent = project.subtitle;
+    document.getElementById('projectImage').src = project.image;
+    document.getElementById('projectImage').alt = project.title;
+    document.getElementById('projectRole').textContent = project.role;
+    document.getElementById('projectTimeline').textContent = project.timeline;
+    document.getElementById('projectStatus').textContent = project.status;
+    document.getElementById('projectOverview').textContent = project.overview;
+    document.getElementById('designProcess').textContent = project.designProcess;
+    document.getElementById('teamSize').textContent = project.teamSize;
+    document.getElementById('projectClient').textContent = project.client;
+    document.getElementById('projectCategory').textContent = project.category;
+
+    // Populate tech stack
+    const techStack = document.getElementById('techStack');
+    project.tech.forEach(tech => {
+      const span = document.createElement('span');
+      span.className = 'tech-item';
+      span.textContent = tech;
+      techStack.appendChild(span);
+    });
+
+    // Populate key features
+    const keyFeatures = document.getElementById('keyFeatures');
+    project.features.forEach(feature => {
+      const li = document.createElement('li');
+      li.innerHTML = `<i class="ri-check-line"></i> ${feature}`;
+      keyFeatures.appendChild(li);
+    });
+
+    // Populate responsibilities
+    const responsibilities = document.getElementById('responsibilities');
+    project.responsibilities.forEach(resp => {
+      const li = document.createElement('li');
+      li.innerHTML = `<i class="ri-user-star-line"></i> ${resp}`;
+      responsibilities.appendChild(li);
+    });
+
+    // Set button links
+    document.getElementById('liveDemoBtn').href = project.liveDemo;
+    document.getElementById('githubBtn').href = project.github;
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
+    
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? null : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      
+      themeIcon.className = newTheme === 'light' ? 'ri-moon-line' : 'ri-sun-line';
+      
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      themeIcon.className = savedTheme === 'light' ? 'ri-moon-line' : 'ri-sun-line';
+    }
+  </script>
+</body>
+</html>
